@@ -1,0 +1,1 @@
+Recursos del sitio: logotipo (logo.svg) y otros archivos que quieras añadir (PDF, archivo .blend, etc.).
