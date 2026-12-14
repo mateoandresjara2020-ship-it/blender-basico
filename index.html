@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vértice 3D: aprende los fundamentos del modelado 3D en Blender. Dibujo Técnico, Tercero de Bachillerato.">
+  <title>Vértice 3D · Fundamentos de Blender</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <!-- Tipografías (si no hay internet se usan las del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===== BARRA SUPERIOR ===== -->
+  <header class="barra">
+    <a class="marca" href="#inicio">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span>Vértice<strong>3D</strong></span>
+    </a>
+    <div class="barra-botones">
+      <button type="button" id="btn-tema" class="boton-icono" aria-pressed="false">🌙 <span>Modo oscuro</span></button>
+      <button type="button" id="btn-menu" class="boton-icono solo-movil" aria-expanded="false" aria-controls="menu">☰ <span>Menú</span></button>
+    </div>
+    <div class="progreso" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="progreso-relleno"></div>
+    </div>
+  </header>
+
+  <!-- ===== MENÚ DE NAVEGACIÓN ===== -->
+  <nav id="menu" class="menu" aria-label="Secciones del sitio">
+    <ul>
+      <li><a href="#inicio">1. Inicio</a></li>
+    </ul>
+    <p class="menu-etapa etapa-aprender">Aprender</p>
+    <ul>
+      <li><a href="#introduccion">2. Introducción</a></li>
+      <li><a href="#interfaz">3. Interfaz</a></li>
+      <li><a href="#navegacion">4. Navegación 3D</a></li>
+      <li><a href="#ejes">5. Ejes y coordenadas</a></li>
+      <li><a href="#objetos">6. Objetos básicos</a></li>
+      <li><a href="#transformaciones">7. Transformaciones</a></li>
+      <li><a href="#modos">8. Modos de trabajo</a></li>
+      <li><a href="#malla">9. Componentes de malla</a></li>
+      <li><a href="#atajos">10. Atajos de teclado</a></li>
+    </ul>
+    <p class="menu-etapa etapa-practicar">Practicar</p>
+    <ul>
+      <li><a href="#tutorial">11. Primer modelado</a></li>
+      <li><a href="#actividad">12. Simulador</a></li>
+    </ul>
+    <p class="menu-etapa etapa-evaluar">Evaluar</p>
+    <ul>
+      <li><a href="#evaluacion">13. Evaluación</a></li>
+      <li><a href="#creditos">14. Créditos</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+
+    <!-- ===== 1. INICIO ===== -->
+    <section id="inicio" class="banner">
+      <div>
+        <p class="antetitulo">Dibujo Técnico · Tercero de Bachillerato</p>
+        <h1>Del plano al volumen con Blender</h1>
+        <p>En <strong>Vértice 3D</strong> aprenderás desde cero a moverte en un espacio tridimensional, crear objetos y modelar tu primera pieza. No necesitas experiencia previa.</p>
+        <p class="acciones">
+          <a class="boton" href="#introduccion">Empezar a aprender</a>
+          <a class="boton secundario" href="#actividad">Ir al simulador</a>
+        </p>
+      </div>
+      <svg id="escena-banner" class="escena" viewBox="0 0 400 300" role="img" aria-label="Figura 3D girando sobre una rejilla"></svg>
+
+      <ol class="etapas">
+        <li class="etapa-aprender"><a href="#introduccion"><strong>1. Aprender</strong><span>Conceptos, interfaz y herramientas</span></a></li>
+        <li class="etapa-practicar"><a href="#tutorial"><strong>2. Practicar</strong><span>Tutorial guiado y simulador</span></a></li>
+        <li class="etapa-evaluar"><a href="#evaluacion"><strong>3. Evaluar</strong><span>10 preguntas con nota automática</span></a></li>
+      </ol>
+    </section>
+
+    <!-- ===== 2. INTRODUCCIÓN ===== -->
+    <section id="introduccion" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>2. Introducción a Blender</h2>
+      <p><strong>Blender</strong> es un programa de creación 3D <strong>gratuito y de código abierto</strong>. Sirve para modelar objetos, darles materiales, iluminarlos, animarlos y generar imágenes finales (<em>renders</em>). <strong>Modelar en 3D</strong> es construir la forma de un objeto dentro de un espacio virtual con ancho, profundidad y altura.</p>
+      <p class="nota">Esta guía usa los nombres en inglés que muestra Blender por defecto y toma como referencia la versión <strong>5.2 LTS</strong> (de soporte prolongado). Puedes descargarla en <a href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org/download</a>.</p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Características</h3>
+          <ul>
+            <li>Libre y sin costo (licencia GNU GPL).</li>
+            <li>Funciona en Windows, macOS y Linux.</li>
+            <li>Reúne modelado, escultura, animación, render y edición de video.</li>
+            <li>Tiene una gran comunidad y un manual oficial.</li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Importancia en Dibujo Técnico</h3>
+          <ul>
+            <li>Desarrolla la <strong>visión espacial</strong>.</li>
+            <li>Relaciona el objeto 3D con sus vistas: <strong>alzado, planta y perfil</strong>.</li>
+            <li>Permite trabajar con medidas y proporciones.</li>
+            <li>Ayuda a comprobar un diseño antes de fabricarlo.</li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>Principales aplicaciones</h3>
+          <ul>
+            <li>Arquitectura y diseño de interiores.</li>
+            <li>Diseño de productos e impresión 3D.</li>
+            <li>Videojuegos, cine y animación.</li>
+            <li>Visualización científica y material educativo.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 3. INTERFAZ ===== -->
+    <section id="interfaz" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>3. Interfaz de Blender</h2>
+      <p>Este es un esquema simplificado de la pantalla inicial (espacio de trabajo <em>Layout</em>). <strong>Pulsa cada área</strong> para saber para qué sirve.</p>
+
+      <div class="interfaz" role="group" aria-label="Esquema de la interfaz de Blender">
+        <button type="button" class="area a-topbar" data-area="topbar">Topbar · menús y espacios de trabajo</button>
+        <button type="button" class="area a-toolbar" data-area="toolbar">Toolbar (T)</button>
+        <button type="button" class="area a-viewport activa" data-area="viewport">3D Viewport</button>
+        <button type="button" class="area a-sidebar" data-area="sidebar">Sidebar (N)</button>
+        <button type="button" class="area a-outliner" data-area="outliner">Outliner</button>
+        <button type="button" class="area a-properties" data-area="properties">Properties</button>
+        <button type="button" class="area a-timeline" data-area="timeline">Timeline</button>
+        <button type="button" class="area a-status" data-area="status">Status Bar</button>
+      </div>
+      <div class="tarjeta explicacion" aria-live="polite">
+        <h3 id="area-titulo">3D Viewport (Vista 3D)</h3>
+        <p id="area-texto">Es la ventana principal: aquí ves la escena, seleccionas objetos y modelas.</p>
+      </div>
+    </section>
+
+    <!-- ===== 4. NAVEGACIÓN ===== -->
+    <section id="navegacion" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>4. Navegación 3D</h2>
+      <p>Navegar significa mover <strong>tu punto de vista</strong>, no el objeto.</p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>🔄 Rotar la vista (orbit)</h3>
+          <p>Mantén presionada la <strong>rueda del mouse</strong> (botón central) y arrastra.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>✋ Desplazar (pan)</h3>
+          <p><kbd>Shift</kbd> + botón central y arrastra.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>🔍 Acercar y alejar (zoom)</h3>
+          <p>Gira la rueda del mouse, o usa <kbd>Ctrl</kbd> + botón central y arrastra.</p>
+        </article>
+      </div>
+
+      <h3>Pruébalo aquí</h3>
+      <p>Arrastra para rotar, <kbd>Shift</kbd> + arrastrar para desplazar. Haz clic en el visor y usa la rueda para el zoom. En celular, arrastra con el dedo y usa los botones.</p>
+      <figure class="visor">
+        <svg id="escena-navegacion" class="escena interactiva" viewBox="0 0 600 380" tabindex="0" role="img" aria-label="Visor 3D de práctica. Usa las flechas para rotar y las teclas más y menos para el zoom."></svg>
+        <figcaption class="controles">
+          <button type="button" data-nav="frontal">Alzado (frontal)</button>
+          <button type="button" data-nav="derecha">Perfil (derecha)</button>
+          <button type="button" data-nav="superior">Planta (superior)</button>
+          <button type="button" data-nav="acercar">Zoom +</button>
+          <button type="button" data-nav="alejar">Zoom −</button>
+          <button type="button" data-nav="reiniciar">↺ Reiniciar vista</button>
+        </figcaption>
+      </figure>
+
+      <details>
+        <summary>Vistas con el teclado numérico y qué hacer si no lo tienes</summary>
+        <ul>
+          <li><kbd>Num 1</kbd> alzado · <kbd>Num 3</kbd> perfil derecho · <kbd>Num 7</kbd> planta.</li>
+          <li><kbd>Num 5</kbd> alterna entre perspectiva y vista ortográfica (la que se usa en Dibujo Técnico).</li>
+          <li><kbd>Num .</kbd> centra la vista en el objeto seleccionado · <kbd>Home</kbd> muestra toda la escena.</li>
+          <li>Sin teclado numérico: <em>Edit › Preferences › Input › Emulate Numpad</em>.</li>
+          <li>Sin botón central: activa <em>Emulate 3 Button Mouse</em> y usa <kbd>Alt</kbd> + clic izquierdo.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ===== 5. EJES ===== -->
+    <section id="ejes" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>5. Ejes y coordenadas</h2>
+      <p>Todo punto del espacio se ubica con tres números <strong>(X, Y, Z)</strong> medidos desde el <strong>origen (0, 0, 0)</strong>. En Blender, <strong>Z es la altura</strong>.</p>
+
+      <div class="dos-columnas">
+        <figure class="visor">
+          <svg id="escena-ejes" class="escena" viewBox="0 0 500 380" role="img" aria-label="Punto ubicado en los ejes X, Y y Z"></svg>
+          <figcaption>Punto P = <output id="coordenadas">(3, 2, 2)</output></figcaption>
+        </figure>
+        <div>
+          <ul class="lista-ejes">
+            <li><span class="eje eje-x">X</span> Ancho: izquierda ↔ derecha.</li>
+            <li><span class="eje eje-y">Y</span> Profundidad: adelante ↔ atrás.</li>
+            <li><span class="eje eje-z">Z</span> Altura: abajo ↔ arriba.</li>
+          </ul>
+          <label class="deslizador">Posición X <input type="range" id="punto-x" min="-4" max="4" step="1" value="3"></label>
+          <label class="deslizador">Posición Y <input type="range" id="punto-y" min="-4" max="4" step="1" value="2"></label>
+          <label class="deslizador">Posición Z <input type="range" id="punto-z" min="-3" max="3" step="1" value="2"></label>
+          <p class="nota"><strong>¿Por qué importa?</strong> Al mover, rotar o escalar puedes limitar la acción a un eje. Por ejemplo, <kbd>G</kbd> y luego <kbd>Z</kbd> mueve solo en altura.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. OBJETOS BÁSICOS ===== -->
+    <section id="objetos" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>6. Objetos básicos (primitivas)</h2>
+      <p>Se agregan con <kbd>Shift</kbd> + <kbd>A</kbd> › <em>Mesh</em>. Justo después de crear uno, <kbd>F9</kbd> permite ajustar sus parámetros. Los datos corresponden a los valores predeterminados de Blender (los dibujos usan menos segmentos para verse mejor).</p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-figura="cubo" role="img" aria-label="Cubo"></svg>
+          <h3>Cubo <small>Cube</small></h3>
+          <p>Base para muebles, edificios y piezas rectas.</p>
+          <details><summary>Datos</summary><p>8 vértices, 12 aristas y 6 caras. Lado de 2 m.</p></details>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-figura="esfera" role="img" aria-label="Esfera"></svg>
+          <h3>Esfera <small>UV Sphere</small></h3>
+          <p>Pelotas, planetas, lámparas.</p>
+          <details><summary>Datos</summary><p>32 segmentos y 16 anillos; radio de 1 m. También existe la <em>Ico Sphere</em>, formada por triángulos.</p></details>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-figura="cilindro" role="img" aria-label="Cilindro"></svg>
+          <h3>Cilindro <small>Cylinder</small></h3>
+          <p>Vasos, patas, columnas, ejes.</p>
+          <details><summary>Datos</summary><p>32 vértices por tapa; radio de 1 m y altura de 2 m.</p></details>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-figura="cono" role="img" aria-label="Cono"></svg>
+          <h3>Cono <small>Cone</small></h3>
+          <p>Techos, árboles, puntas.</p>
+          <details><summary>Datos</summary><p>Base de 32 vértices, radio de 1 m y altura de 2 m.</p></details>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-figura="plano" role="img" aria-label="Plano"></svg>
+          <h3>Plano <small>Plane</small></h3>
+          <p>Suelos, paredes, fondos.</p>
+          <details><summary>Datos</summary><p>4 vértices, 4 aristas y 1 cara. Lado de 2 m, sin grosor.</p></details>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-figura="toroide" role="img" aria-label="Toroide"></svg>
+          <h3>Toroide <small>Torus</small></h3>
+          <p>Anillos, llantas, donas.</p>
+          <details><summary>Datos</summary><p>Radio mayor de 1 m y radio menor de 0,25 m.</p></details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 7. TRANSFORMACIONES ===== -->
+    <section id="transformaciones" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>7. Transformaciones: G, R y S</h2>
+      <p>Selecciona un objeto, pulsa la tecla, mueve el mouse y confirma con <strong>clic izquierdo</strong> o <kbd>Enter</kbd>. Cancela con <strong>clic derecho</strong> o <kbd>Esc</kbd>. La línea punteada muestra el estado inicial.</p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-transformacion="mover" role="img" aria-label="Cubo desplazado"></svg>
+          <h3><kbd>G</kbd> Mover (Grab / Move)</h3>
+          <p>Cambia la <strong>posición</strong>.</p>
+          <p class="ejemplo"><kbd>G</kbd> <kbd>X</kbd> <kbd>2</kbd> <kbd>Enter</kbd> → 2 m en el eje X.</p>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-transformacion="rotar" role="img" aria-label="Cubo rotado"></svg>
+          <h3><kbd>R</kbd> Rotar (Rotate)</h3>
+          <p>Cambia la <strong>orientación</strong>.</p>
+          <p class="ejemplo"><kbd>R</kbd> <kbd>Z</kbd> <kbd>45</kbd> <kbd>Enter</kbd> → 45° alrededor de Z.</p>
+        </article>
+        <article class="tarjeta">
+          <svg class="escena mini" viewBox="0 0 200 150" data-transformacion="escalar" role="img" aria-label="Cubo agrandado"></svg>
+          <h3><kbd>S</kbd> Escalar (Scale)</h3>
+          <p>Cambia el <strong>tamaño</strong>.</p>
+          <p class="ejemplo"><kbd>S</kbd> <kbd>1</kbd> <kbd>.</kbd> <kbd>5</kbd> <kbd>Enter</kbd> → 1,5 veces más grande.</p>
+        </article>
+      </div>
+      <p class="nota">Dentro de Blender escribe los decimales con <strong>punto</strong>. Con <kbd>Shift</kbd> + eje excluyes ese eje: <kbd>S</kbd>, <kbd>Shift</kbd> + <kbd>Z</kbd> escala solo en X e Y.</p>
+    </section>
+
+    <!-- ===== 8. MODOS ===== -->
+    <section id="modos" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>8. Modos de trabajo</h2>
+      <p>Cambia entre ambos modos con la tecla <kbd>Tab</kbd>.</p>
+
+      <div class="dos-columnas">
+        <figure class="visor">
+          <div class="controles" role="group" aria-label="Elegir modo">
+            <button type="button" data-modo="objeto" aria-pressed="true">Object Mode</button>
+            <button type="button" data-modo="edicion" aria-pressed="false">Edit Mode</button>
+          </div>
+          <svg id="escena-modos" class="escena" viewBox="0 0 400 300" role="img" aria-label="Cubo en el modo elegido"></svg>
+          <figcaption id="texto-modo" aria-live="polite">Object Mode: se selecciona el cubo completo.</figcaption>
+        </figure>
+        <div class="tabla-contenedor">
+          <table>
+            <thead><tr><th>Aspecto</th><th>Modo Objeto</th><th>Modo Edición</th></tr></thead>
+            <tbody>
+              <tr><th>¿Qué se modifica?</th><td>El objeto completo</td><td>La malla: vértices, aristas y caras</td></tr>
+              <tr><th>¿Para qué sirve?</th><td>Ubicar, rotar, escalar y duplicar objetos</td><td>Cambiar la forma del objeto</td></tr>
+              <tr><th>Herramientas típicas</th><td>Add, Join, Duplicate</td><td>Extrude, Inset, Bevel, Loop Cut</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. MALLA ===== -->
+    <section id="malla" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>9. Componentes de una malla</h2>
+      <p>Una <strong>malla</strong> (<em>mesh</em>) es la superficie de un objeto 3D. En Modo Edición eliges qué componente seleccionar con las teclas <kbd>1</kbd>, <kbd>2</kbd> y <kbd>3</kbd> de la fila superior.</p>
+
+      <div class="dos-columnas">
+        <figure class="visor">
+          <div class="controles" role="group" aria-label="Elegir componente">
+            <button type="button" data-componente="vertices" aria-pressed="true">1 · Vértices</button>
+            <button type="button" data-componente="aristas" aria-pressed="false">2 · Aristas</button>
+            <button type="button" data-componente="caras" aria-pressed="false">3 · Caras</button>
+          </div>
+          <svg id="escena-malla" class="escena" viewBox="0 0 400 300" role="img" aria-label="Cubo con el componente resaltado"></svg>
+          <figcaption id="texto-componente" aria-live="polite">Vértice: un punto en el espacio. El cubo tiene 8.</figcaption>
+        </figure>
+        <dl class="tarjeta">
+          <dt>Vértice (<em>Vertex</em>)</dt>
+          <dd>Punto con coordenadas X, Y, Z. Es la unidad mínima.</dd>
+          <dt>Arista (<em>Edge</em>)</dt>
+          <dd>Segmento recto que une dos vértices.</dd>
+          <dt>Cara (<em>Face</em>)</dt>
+          <dd>Superficie cerrada por tres o más aristas: triángulo, cuadrilátero o <em>n-gon</em> (más de cuatro lados).</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 10. ATAJOS ===== -->
+    <section id="atajos" data-etapa="aprender">
+      <p class="etiqueta">Aprender</p>
+      <h2>10. Atajos de teclado</h2>
+      <p>Corresponden a la configuración predeterminada. Coloca el puntero sobre el 3D Viewport antes de usarlos. En macOS, normalmente <kbd>Cmd</kbd> puede usarse en lugar de <kbd>Ctrl</kbd>.</p>
+
+      <div class="buscador">
+        <label for="buscar-atajo">Buscar atajo o comando</label>
+        <input type="search" id="buscar-atajo" placeholder="Ej.: extruir, duplicar, ctrl…" autocomplete="off">
+        <label for="filtro-categoria">Categoría</label>
+        <select id="filtro-categoria">
+          <option value="">Todas</option>
+          <option>General</option>
+          <option>Vista</option>
+          <option>Objeto</option>
+          <option>Edición</option>
+        </select>
+      </div>
+      <p id="contador-atajos" class="contador" aria-live="polite"></p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Atajo</th><th>Acción</th><th>Categoría</th></tr></thead>
+          <!-- Las filas se generan desde la lista ATAJOS de js/script.js -->
+          <tbody id="tabla-atajos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 11. TUTORIAL ===== -->
+    <section id="tutorial" data-etapa="practicar">
+      <p class="etiqueta">Practicar</p>
+      <h2>11. Primer modelado 3D: una mesa</h2>
+      <p>Vas a construir una mesa de <strong>3 m × 2 m × 1,6 m</strong> con cinco cubos. Las medidas son grandes para trabajar cómodamente con el cubo inicial de 2 m.</p>
+
+      <figure class="visor resultado">
+        <svg id="escena-mesa" class="escena" viewBox="0 0 400 260" role="img" aria-label="Resultado esperado: mesa con tablero y cuatro patas"></svg>
+        <figcaption>Resultado esperado</figcaption>
+      </figure>
+
+      <p class="nota">Para añadir tus capturas, guárdalas en la carpeta <code>img/</code> con los nombres <code>paso-1.png</code> a <code>paso-6.png</code>. Aparecerán solas en cada paso.</p>
+
+      <ol class="pasos">
+        <li>
+          <div>
+            <h3>Prepara la escena</h3>
+            <p>Abre Blender y elige <em>New File › General</em>. Haz clic sobre el cubo inicial para seleccionarlo.</p>
+          </div>
+          <figure class="captura"><img src="img/paso-1.png" alt="Captura del paso 1: cubo seleccionado"><figcaption>Inserta aquí <code>img/paso-1.png</code></figcaption></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Forma el tablero</h3>
+            <p>Escala en X y en Z:</p>
+            <p class="ejemplo"><kbd>S</kbd> <kbd>X</kbd> 1.5 <kbd>Enter</kbd><br><kbd>S</kbd> <kbd>Z</kbd> 0.1 <kbd>Enter</kbd></p>
+            <p>Obtienes un tablero de 3 m × 2 m × 0,2 m.</p>
+          </div>
+          <figure class="captura"><img src="img/paso-2.png" alt="Captura del paso 2: tablero"><figcaption>Inserta aquí <code>img/paso-2.png</code></figcaption></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Sube el tablero</h3>
+            <p class="ejemplo"><kbd>G</kbd> <kbd>Z</kbd> 1.5 <kbd>Enter</kbd></p>
+            <p>Su cara inferior queda a 1,4 m del suelo.</p>
+          </div>
+          <figure class="captura"><img src="img/paso-3.png" alt="Captura del paso 3: tablero elevado"><figcaption>Inserta aquí <code>img/paso-3.png</code></figcaption></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Crea la primera pata</h3>
+            <p>Sin mover el cursor 3D del origen, pulsa <kbd>Shift</kbd> + <kbd>A</kbd> › <em>Mesh › Cube</em>. Después:</p>
+            <p class="ejemplo"><kbd>S</kbd> 0.1 <kbd>Enter</kbd><br><kbd>S</kbd> <kbd>Z</kbd> 7 <kbd>Enter</kbd><br><kbd>G</kbd> <kbd>Z</kbd> 0.7 <kbd>Enter</kbd><br><kbd>G</kbd> <kbd>X</kbd> 1.3 <kbd>Enter</kbd><br><kbd>G</kbd> <kbd>Y</kbd> 0.8 <kbd>Enter</kbd></p>
+          </div>
+          <figure class="captura"><img src="img/paso-4.png" alt="Captura del paso 4: primera pata"><figcaption>Inserta aquí <code>img/paso-4.png</code></figcaption></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Duplica las patas</h3>
+            <p>Con la pata seleccionada:</p>
+            <p class="ejemplo"><kbd>Shift</kbd> + <kbd>D</kbd> <kbd>X</kbd> -2.6 <kbd>Enter</kbd></p>
+            <p>Ahora selecciona las dos patas (clic en una y <kbd>Shift</kbd> + clic en la otra):</p>
+            <p class="ejemplo"><kbd>Shift</kbd> + <kbd>D</kbd> <kbd>Y</kbd> -1.6 <kbd>Enter</kbd></p>
+          </div>
+          <figure class="captura"><img src="img/paso-5.png" alt="Captura del paso 5: cuatro patas"><figcaption>Inserta aquí <code>img/paso-5.png</code></figcaption></figure>
+        </li>
+        <li>
+          <div>
+            <h3>Une y guarda</h3>
+            <p>Selecciona con <kbd>Shift</kbd> + clic las cuatro patas y, <strong>al final</strong>, el tablero. Pulsa <kbd>Ctrl</kbd> + <kbd>J</kbd> para unirlos y <kbd>F2</kbd> para llamarlo “Mesa”. Guarda con <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+            <p>Revisa tu mesa en alzado (<kbd>Num 1</kbd>), perfil (<kbd>Num 3</kbd>) y planta (<kbd>Num 7</kbd>).</p>
+          </div>
+          <figure class="captura"><img src="img/paso-6.png" alt="Captura del paso 6: mesa terminada"><figcaption>Inserta aquí <code>img/paso-6.png</code></figcaption></figure>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 12. ACTIVIDAD INTERACTIVA ===== -->
+    <section id="actividad" data-etapa="practicar">
+      <p class="etiqueta">Practicar</p>
+      <h2>12. Simulador de transformaciones</h2>
+      <p><strong>Instrucciones:</strong></p>
+      <ol>
+        <li>Elige un reto (o practica en modo libre).</li>
+        <li>Usa los controles de mover (G), rotar (R) y escalar (S).</li>
+        <li>Haz que el cubo de color coincida con la <strong>silueta punteada</strong>. El mensaje te indicará cuánto te falta.</li>
+      </ol>
+
+      <div class="simulador">
+        <div class="visor">
+          <label for="reto">Reto</label>
+          <select id="reto">
+            <option value="">Modo libre</option>
+            <option value="0">Reto 1: mover</option>
+            <option value="1">Reto 2: rotar</option>
+            <option value="2">Reto 3: combinar G, R y S</option>
+          </select>
+          <svg id="escena-simulador" class="escena" viewBox="0 0 600 420" role="img" aria-label="Cubo del simulador"></svg>
+          <p id="estado-simulador" class="aviso" aria-live="polite"></p>
+          <p class="lectura">Equivale en Blender a: <output id="comandos">sin cambios</output></p>
+        </div>
+
+        <form class="panel" id="panel-simulador">
+          <fieldset>
+            <legend><kbd>G</kbd> Mover (m)</legend>
+            <label class="deslizador"><span class="eje eje-x">X</span><input type="range" data-control="px" min="-4" max="4" step="0.5" value="0"><output></output></label>
+            <label class="deslizador"><span class="eje eje-y">Y</span><input type="range" data-control="py" min="-4" max="4" step="0.5" value="0"><output></output></label>
+            <label class="deslizador"><span class="eje eje-z">Z</span><input type="range" data-control="pz" min="-2" max="3" step="0.5" value="0"><output></output></label>
+          </fieldset>
+          <fieldset>
+            <legend><kbd>R</kbd> Rotar (°)</legend>
+            <label class="deslizador"><span class="eje eje-x">X</span><input type="range" data-control="rx" min="-180" max="180" step="5" value="0"><output></output></label>
+            <label class="deslizador"><span class="eje eje-y">Y</span><input type="range" data-control="ry" min="-180" max="180" step="5" value="0"><output></output></label>
+            <label class="deslizador"><span class="eje eje-z">Z</span><input type="range" data-control="rz" min="-180" max="180" step="5" value="0"><output></output></label>
+          </fieldset>
+          <fieldset>
+            <legend><kbd>S</kbd> Escalar (factor)</legend>
+            <label class="deslizador"><span class="eje">XYZ</span><input type="range" data-control="s" min="0.25" max="2.5" step="0.25" value="1"><output></output></label>
+          </fieldset>
+          <button type="button" id="btn-reiniciar-simulador" class="boton">↺ Reiniciar actividad</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== 13. EVALUACIÓN ===== -->
+    <section id="evaluacion" data-etapa="evaluar">
+      <p class="etiqueta">Evaluar</p>
+      <h2>13. Evaluación de conocimientos</h2>
+      <p>Responde las 10 preguntas. Cada acierto vale 1 punto.</p>
+
+      <form id="cuestionario" novalidate>
+        <!-- Las preguntas se generan desde la lista PREGUNTAS de js/script.js -->
+        <div id="preguntas"></div>
+        <p id="aviso-cuestionario" class="aviso error" role="alert" hidden></p>
+        <p class="acciones">
+          <button type="submit" id="btn-calificar" class="boton">Finalizar y calificar</button>
+          <button type="button" id="btn-reiniciar-evaluacion" class="boton secundario">↺ Reiniciar evaluación</button>
+        </p>
+      </form>
+      <div id="resultado" class="tarjeta resultado-final" tabindex="-1" hidden></div>
+    </section>
+
+    <!-- ===== 14. CRÉDITOS ===== -->
+    <section id="creditos" data-etapa="evaluar">
+      <h2>14. Créditos y referencias</h2>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Autoría</h3>
+          <!-- EDITA AQUÍ: reemplaza el texto entre corchetes con tus datos -->
+          <dl>
+            <dt>Nombre</dt><dd>[Matthew Jara]</dd>
+            <dt>Curso y paralelo</dt><dd>[Tercero de Bachillerato “E1”]</dd>
+            <dt>Asignatura</dt><dd>CAD</dd>
+            <dt>Docente</dt><dd>[Paul Zavala]</dd>
+            <dt>Institución</dt><dd>[Unidad Educativa Tecnico Salesianos]</dd>
+            <dt>Año lectivo</dt><dd>[2026-2027]</dd>
+          </dl>
+        </article>
+        <article class="tarjeta">
+          <h3>Fuentes de consulta</h3>
+          <ul>
+            <li>Blender Foundation. <a href="https://docs.blender.org/manual/es/latest/" target="_blank" rel="noopener">Manual de referencia de Blender</a>.</li>
+            <li>Blender Foundation. <a href="https://docs.blender.org/manual/en/latest/interface/keymap/blender_default.html" target="_blank" rel="noopener">Default Keymap (mapa de teclas)</a>.</li>
+            <li>Blender Foundation. <a href="https://www.blender.org/releases/5-2/" target="_blank" rel="noopener">Blender 5.2 LTS</a>.</li>
+            <li>Blender Foundation. <a href="https://www.blender.org/about/license/" target="_blank" rel="noopener">Licencia de Blender</a>.</li>
+          </ul>
+          <p>Consultadas en diciembre de 2026. Las ilustraciones 3D y el logotipo se generaron para este sitio.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Vértice 3D · Proyecto educativo de Dibujo Técnico. Blender es una marca de la Blender Foundation; este sitio no está afiliado a ella.</p>
+    <p><a href="#inicio">↑ Volver al inicio</a></p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
